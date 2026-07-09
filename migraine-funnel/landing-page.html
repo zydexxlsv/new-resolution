@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Migraine Clinical Trials Near You | {{BRAND}}</title>
+  <meta name="description" content="See if you qualify for local migraine research studies in about 90 seconds. Free to check. No insurance required to inquire." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #1a2332;
+      --muted: #5a6577;
+      --line: #d8dee8;
+      --paper: #f4f7fb;
+      --card: #ffffff;
+      --accent: #0f6e6a;
+      --accent-deep: #0a4f4c;
+      --accent-soft: #d8efed;
+      --warn: #8a4b12;
+      --radius: 14px;
+      --shadow: 0 18px 50px rgba(26, 35, 50, 0.08);
+      --max: 1080px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "DM Sans", system-ui, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(1200px 600px at 10% -10%, #dceef2 0%, transparent 55%),
+        radial-gradient(900px 500px at 100% 0%, #e7f3ef 0%, transparent 50%),
+        linear-gradient(180deg, #eef3f8 0%, var(--paper) 40%, #e9eef5 100%);
+      line-height: 1.55;
+    }
+
+    a { color: var(--accent-deep); }
+    img { max-width: 100%; display: block; }
+
+    .wrap {
+      width: min(var(--max), calc(100% - 2rem));
+      margin-inline: auto;
+    }
+
+    /* Nav */
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.1rem 0;
+    }
+    .brand {
+      font-family: "Fraunces", Georgia, serif;
+      font-weight: 600;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .nav-cta {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--accent-deep);
+      text-decoration: none;
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      gap: 2rem;
+      padding: 1.5rem 0 3rem;
+      align-items: center;
+    }
+    @media (min-width: 860px) {
+      .hero {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 3rem;
+        padding: 2.5rem 0 4rem;
+      }
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent-deep);
+      background: var(--accent-soft);
+      border-radius: 999px;
+      padding: 0.35rem 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-family: "Fraunces", Georgia, serif;
+      font-weight: 600;
+      font-size: clamp(2.1rem, 4.5vw, 3.35rem);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin: 0 0 1rem;
+    }
+
+    .lede {
+      font-size: 1.125rem;
+      color: var(--muted);
+      max-width: 38rem;
+      margin: 0 0 1.5rem;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .btn {
+      appearance: none;
+      border: 0;
+      border-radius: 999px;
+      padding: 0.95rem 1.35rem;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(15, 110, 106, 0.28);
+    }
+    .btn-primary:hover { background: var(--accent-deep); }
+    .btn-secondary {
+      background: rgba(255,255,255,0.7);
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.25rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .trust-row span { display: inline-flex; align-items: center; gap: 0.4rem; }
+    .dot {
+      width: 0.45rem;
+      height: 0.45rem;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    /* Form card */
+    .panel {
+      background: var(--card);
+      border: 1px solid rgba(216, 222, 232, 0.9);
+      border-radius: calc(var(--radius) + 4px);
+      box-shadow: var(--shadow);
+      padding: 1.35rem;
+    }
+    .panel h2 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.35rem;
+      margin: 0 0 0.35rem;
+      letter-spacing: -0.02em;
+    }
+    .panel .sub {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin: 0 0 1.1rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin: 0.85rem 0 0.35rem;
+    }
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 0.75rem 0.85rem;
+      font: inherit;
+      background: #fbfcfe;
+      color: var(--ink);
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid rgba(15, 110, 106, 0.35);
+      border-color: var(--accent);
+      background: #fff;
+    }
+    .grid-2 {
+      display: grid;
+      gap: 0 0.75rem;
+    }
+    @media (min-width: 520px) {
+      .grid-2 { grid-template-columns: 1fr 1fr; }
+    }
+
+    .consent {
+      display: flex;
+      gap: 0.65rem;
+      align-items: flex-start;
+      margin: 1rem 0 1.1rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .consent input {
+      width: auto;
+      margin-top: 0.2rem;
+    }
+
+    .form-note {
+      margin-top: 0.75rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .result {
+      display: none;
+      margin-top: 1rem;
+      padding: 1rem;
+      border-radius: 12px;
+      font-size: 0.95rem;
+    }
+    .result.show { display: block; }
+    .result.pass {
+      background: #e8f7f2;
+      border: 1px solid #b7e2d6;
+      color: #0a4f4c;
+    }
+    .result.fail {
+      background: #f7f1e8;
+      border: 1px solid #e5d3b8;
+      color: var(--warn);
+    }
+
+    /* Sections */
+    section { padding: 2.5rem 0; }
+    .section-title {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(1.6rem, 3vw, 2.1rem);
+      letter-spacing: -0.02em;
+      margin: 0 0 0.75rem;
+    }
+    .section-lede {
+      color: var(--muted);
+      max-width: 40rem;
+      margin: 0 0 1.75rem;
+    }
+
+    .steps {
+      display: grid;
+      gap: 1rem;
+    }
+    @media (min-width: 800px) {
+      .steps { grid-template-columns: repeat(3, 1fr); }
+    }
+    .step {
+      background: rgba(255,255,255,0.72);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+    }
+    .step-num {
+      font-family: "Fraunces", Georgia, serif;
+      color: var(--accent);
+      font-size: 1.4rem;
+      margin-bottom: 0.4rem;
+    }
+    .step h3 {
+      margin: 0 0 0.4rem;
+      font-size: 1.05rem;
+    }
+    .step p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .bullets {
+      display: grid;
+      gap: 0.85rem;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+    .bullets li {
+      background: rgba(255,255,255,0.72);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 1rem 1.1rem;
+    }
+    .bullets strong { display: block; margin-bottom: 0.2rem; }
+
+    .faq details {
+      background: rgba(255,255,255,0.72);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 1rem 1.1rem;
+      margin-bottom: 0.65rem;
+    }
+    .faq summary {
+      cursor: pointer;
+      font-weight: 650;
+    }
+    .faq p {
+      color: var(--muted);
+      margin: 0.65rem 0 0;
+    }
+
+    .disclaimer {
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: rgba(255,255,255,0.55);
+      border: 1px dashed var(--line);
+      border-radius: 12px;
+      padding: 1rem 1.1rem;
+    }
+
+    footer {
+      padding: 2rem 0 3rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+      border-top: 1px solid rgba(216,222,232,0.8);
+      margin-top: 1rem;
+    }
+    footer .brand { font-size: 1rem; display: inline-block; margin-bottom: 0.5rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav" aria-label="Primary">
+      <a class="brand" href="#top">{{BRAND}}</a>
+      <a class="nav-cta" href="#check">Check eligibility</a>
+    </nav>
+
+    <header class="hero" id="top">
+      <div>
+        <div class="eyebrow">Migraine research · {{METRO}}</div>
+        <h1>Migraine clinical trials near you — see if you qualify in 90 seconds</h1>
+        <p class="lede">
+          {{BRAND}} matches people living with migraine to local research studies.
+          Free to check. No insurance needed to inquire.
+          {{COMPENSATION_LINE}}
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#check">Check if I qualify</a>
+          <a class="btn btn-secondary" href="#how">How it works</a>
+        </div>
+        <div class="trust-row">
+          <span><i class="dot"></i> Local studies within ~{{RADIUS_MILES}} miles</span>
+          <span><i class="dot"></i> Pre-screen online</span>
+          <span><i class="dot"></i> Site decides final eligibility</span>
+        </div>
+      </div>
+
+      <div class="panel" id="check">
+        <h2>Start your eligibility check</h2>
+        <p class="sub">Takes about 90 seconds. A coordinator may contact you if you pre-qualify.</p>
+
+        <form id="eligibility-form" novalidate>
+          <div class="grid-2">
+            <div>
+              <label for="firstName">First name</label>
+              <input id="firstName" name="firstName" autocomplete="given-name" required />
+            </div>
+            <div>
+              <label for="lastName">Last name</label>
+              <input id="lastName" name="lastName" autocomplete="family-name" required />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email" required />
+            </div>
+            <div>
+              <label for="phone">Mobile phone</label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" required />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <label for="zip">ZIP code</label>
+              <input id="zip" name="zip" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" required />
+            </div>
+            <div>
+              <label for="age">Age</label>
+              <input id="age" name="age" type="number" min="18" max="100" required />
+            </div>
+          </div>
+
+          <label for="diagnosed">Have you been diagnosed with migraine by a doctor?</label>
+          <select id="diagnosed" name="diagnosed" required>
+            <option value="">Select</option>
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+          </select>
+
+          <label for="yearsWithMigraine">About how long have you had migraine?</label>
+          <select id="yearsWithMigraine" name="yearsWithMigraine" required>
+            <option value="">Select</option>
+            <option value="lt1">Less than 1 year</option>
+            <option value="1to11">1–11 years</option>
+            <option value="12plus">12+ years / since childhood</option>
+            <option value="unsure">Not sure</option>
+          </select>
+
+          <label for="onsetAge">About how old were you when migraine started?</label>
+          <select id="onsetAge" name="onsetAge" required>
+            <option value="">Select</option>
+            <option value="le50">50 or younger</option>
+            <option value="gt50">Older than 50</option>
+            <option value="unsure">Not sure</option>
+          </select>
+
+          <label for="headacheDays">In the last month, about how many days did you have a headache (any type)?</label>
+          <select id="headacheDays" name="headacheDays" required>
+            <option value="">Select</option>
+            <option value="0-3">0–3 days</option>
+            <option value="4-7">4–7 days</option>
+            <option value="8-14">8–14 days</option>
+            <option value="15plus">15 or more days</option>
+          </select>
+
+          <label for="migraineDays">In the last month, about how many of those were migraine days?</label>
+          <select id="migraineDays" name="migraineDays" required>
+            <option value="">Select</option>
+            <option value="0-3">0–3 days</option>
+            <option value="4-7">4–7 days</option>
+            <option value="8plus">8 or more days</option>
+          </select>
+
+          <label for="priorPreventive">Have you ever tried a preventive migraine treatment (daily pill, injection, Botox, etc.)?</label>
+          <select id="priorPreventive" name="priorPreventive" required>
+            <option value="">Select</option>
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+            <option value="unsure">Not sure</option>
+          </select>
+
+          <label for="recentCgrpMab">In the last 3 months, have you used a CGRP injection preventive (Aimovig, Ajovy, Emgality, Vyepti)?</label>
+          <select id="recentCgrpMab" name="recentCgrpMab" required>
+            <option value="">Select</option>
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+            <option value="unsure">Not sure</option>
+          </select>
+
+          <label for="recentGepantPrev">In the last 2 weeks, have you used Nurtec or Qulipta as a preventive (regular schedule)?</label>
+          <select id="recentGepantPrev" name="recentGepantPrev" required>
+            <option value="">Select</option>
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+            <option value="unsure">Not sure</option>
+          </select>
+
+          <label for="recentBotox">Have you had Botox for migraine in the last 6 months?</label>
+          <select id="recentBotox" name="recentBotox" required>
+            <option value="">Select</option>
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+            <option value="unsure">Not sure</option>
+          </select>
+
+          <label for="rareSubtype">Have you been told you have brainstem aura, retinal migraine, or cluster headache?</label>
+          <select id="rareSubtype" name="rareSubtype" required>
+            <option value="">Select</option>
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+            <option value="unsure">Not sure</option>
+          </select>
+
+          <label for="pregnant">Are you pregnant, breastfeeding, or planning pregnancy soon?</label>
+          <select id="pregnant" name="pregnant" required>
+            <option value="">Select</option>
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+            <option value="na">Not applicable</option>
+          </select>
+
+          <label for="willingVisits">Are you willing to attend clinic visits and keep a short headache diary if needed?</label>
+          <select id="willingVisits" name="willingVisits" required>
+            <option value="">Select</option>
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+          </select>
+
+          <label class="consent">
+            <input id="consent" name="consent" type="checkbox" required />
+            <span>
+              I agree to be contacted by {{BRAND}} and partner research sites about migraine study opportunities.
+              I understand this is not medical care, and final eligibility is determined by the study team.
+              See our privacy notice. Contact {{PRIVACY_EMAIL}}.
+            </span>
+          </label>
+
+          <button class="btn btn-primary" type="submit" style="width:100%">See if I pre-qualify</button>
+          <p class="form-note">We never sell your data for unrelated ads. Reply STOP to opt out of texts anytime.</p>
+          <div id="form-result" class="result" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </header>
+
+    <section id="how">
+      <h2 class="section-title">How it works</h2>
+      <p class="section-lede">Same flow used by modern digital recruitment teams: fast pre-screen, then a real research site takes over.</p>
+      <div class="steps">
+        <article class="step">
+          <div class="step-num">01</div>
+          <h3>Tell us about your migraines</h3>
+          <p>Answer a short questionnaire based on common study criteria for prevention trials.</p>
+        </article>
+        <article class="step">
+          <div class="step-num">02</div>
+          <h3>We match you locally</h3>
+          <p>If you pre-qualify, we refer you to a recruiting site near {{METRO}} (within ~{{RADIUS_MILES}} miles when available).</p>
+        </article>
+        <article class="step">
+          <div class="step-num">03</div>
+          <h3>The site confirms eligibility</h3>
+          <p>A coordinator reviews your history, explains the study, and schedules screening if you’re a fit.</p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">Who these studies are often looking for</h2>
+      <p class="section-lede">Exact rules vary by protocol. This page is tuned to a typical adult prevention study.</p>
+      <ul class="bullets">
+        <li><strong>Adults 18–80</strong> with doctor-diagnosed migraine for about a year or longer.</li>
+        <li><strong>Enough migraine burden</strong> — often 4+ migraine days/month, or chronic patterns with 15+ headache days.</li>
+        <li><strong>Prior preventive experience</strong> — many studies want people who have tried at least one preventive.</li>
+        <li><strong>Able to attend visits</strong> and complete a simple diary during screening.</li>
+      </ul>
+    </section>
+
+    <section class="faq">
+      <h2 class="section-title">FAQ</h2>
+      <details>
+        <summary>Is this medical advice or treatment?</summary>
+        <p>No. {{BRAND}} is a free matchmaking service that connects interested people with research sites. We do not diagnose, treat, or enroll you ourselves.</p>
+      </details>
+      <details>
+        <summary>Will I get paid?</summary>
+        <p>{{COMPENSATION_LINE}} Exact amounts (if any) are set by each study and explained by the site before you enroll.</p>
+      </details>
+      <details>
+        <summary>What if I don’t qualify?</summary>
+        <p>You can opt in to hear about future migraine studies. Criteria change often.</p>
+      </details>
+      <details>
+        <summary>Do I need insurance?</summary>
+        <p>Usually no insurance is required to inquire about or participate in a clinical trial, but the site will confirm details for the specific study.</p>
+      </details>
+    </section>
+
+    <section>
+      <div class="disclaimer">
+        <strong>Important:</strong> Clinical trials involve risks and time commitments. Participation is voluntary.
+        Do not stop any prescribed medication unless your clinician tells you to.
+        If you are in crisis, call 911 or go to the nearest emergency room.
+      </div>
+    </section>
+
+    <footer>
+      <a class="brand" href="#top">{{BRAND}}</a>
+      <div>Patient recruitment matchmaking for research studies in {{METRO}}.</div>
+      <div style="margin-top:0.5rem">
+        <a href="#check">Check eligibility</a> ·
+        Privacy: {{PRIVACY_EMAIL}} ·
+        {{PHONE}}
+      </div>
+    </footer>
+  </div>
+
+  <script src="./screener.js"></script>
+  <script>
+    (function () {
+      const form = document.getElementById("eligibility-form");
+      const result = document.getElementById("form-result");
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        const data = Object.fromEntries(new FormData(form).entries());
+        data.consent = form.consent.checked;
+
+        const decision = window.MigraineScreener.evaluate(data, {
+          // Replace with pilot site ZIP centroids / radius check server-side in production
+          allowedZipPrefixes: null,
+          radiusMiles: 30
+        });
+
+        result.className = "result show " + (decision.pass ? "pass" : "fail");
+        result.textContent = decision.message;
+
+        // TODO: POST data + decision to your CRM / Zapier webhook
+        // fetch("https://hooks.example.com/migraine-lead", { method: "POST", body: JSON.stringify({ data, decision }) })
+        console.log("Lead payload", { data, decision });
+      });
+    })();
+  </script>
+</body>
+</html>
